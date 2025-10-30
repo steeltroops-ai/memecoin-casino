@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { useWallet } from '@solana/wallet-adapter-react';
-import { WalletMultiButton } from '@solana/wallet-adapter-react-ui';
+import ProfessionalLayout from '../components/ui/ProfessionalLayout';
 
 // Professional Game Components
 const CoinFlipGame = () => {
@@ -623,74 +623,68 @@ export default function Home() {
   }, []);
 
   return (
-    <div className={`min-h-screen transition-all duration-1000 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
-      {/* Enhanced Professional Header */}
-      <header className="glass-surface sticky top-0 z-50 border-b border-neutral-800/50 backdrop-blur-xl">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="flex justify-between items-center h-16">
-            {/* Enhanced Logo */}
-            <div className="flex items-center space-x-6">
-              <div className="flex items-center space-x-3 group">
-                <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center transform transition-all duration-300 group-hover:scale-110 group-hover:rotate-3 shadow-lg">
-                  <span className="text-white font-bold text-lg">🎰</span>
+    <ProfessionalLayout>
+      <div className={`transition-all duration-1000 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
+
+        {/* Hero Section */}
+        <div className="relative overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-r from-blue-500/10 via-purple-500/10 to-pink-500/10"></div>
+          <div className="relative max-w-7xl mx-auto px-6 py-16">
+            <div className="text-center mb-12">
+              <h1 className="text-5xl lg:text-6xl font-bold text-gradient-primary mb-6 animate-fade-in-up">
+                Welcome to the Future of Gaming
+              </h1>
+              <p className="text-xl text-neutral-300 mb-8 max-w-3xl mx-auto animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
+                Experience provably fair gaming on Solana with instant payouts, zero fees, and complete transparency.
+                Join thousands of players in the most advanced decentralized casino.
+              </p>
+
+              {!connected && (
+                <div className="animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
+                  <p className="text-blue-400 font-semibold mb-4">Connect your wallet to start playing</p>
+                  <div className="flex justify-center">
+                    <div className="animate-bounce">
+                      <div className="w-6 h-6 border-2 border-blue-400 rounded-full border-t-transparent animate-spin"></div>
+                    </div>
+                  </div>
                 </div>
-                <h1 className="text-xl font-bold text-gradient-primary transition-all duration-300 group-hover:text-blue-400">
-                  Memecoin Casino
-                </h1>
-              </div>
+              )}
             </div>
 
-            {/* Enhanced Navigation */}
-            <nav className="hidden lg:flex items-center space-x-8">
-              <a href="#" className="text-neutral-300 hover:text-blue-400 transition-all duration-300 font-medium relative group">
-                Casino
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-400 transition-all duration-300 group-hover:w-full"></span>
-              </a>
-              <a href="#" className="text-neutral-300 hover:text-blue-400 transition-all duration-300 font-medium relative group">
-                Sports
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-400 transition-all duration-300 group-hover:w-full"></span>
-              </a>
-              <a href="#" className="text-neutral-300 hover:text-blue-400 transition-all duration-300 font-medium relative group">
-                Live
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-400 transition-all duration-300 group-hover:w-full"></span>
-              </a>
-              <a href="#" className="text-neutral-300 hover:text-blue-400 transition-all duration-300 font-medium relative group">
-                Promotions
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-400 transition-all duration-300 group-hover:w-full"></span>
-              </a>
-              <a href="#" className="text-neutral-300 hover:text-blue-400 transition-all duration-300 font-medium relative group">
-                VIP
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-400 transition-all duration-300 group-hover:w-full"></span>
-              </a>
-            </nav>
-
-            {/* Enhanced Wallet Connection */}
-            <div className="flex items-center space-x-4">
-              <div className="relative">
-                <WalletMultiButton className="btn-primary transform transition-all duration-300 hover:scale-105 hover:shadow-xl" />
-                {!connected && (
-                  <div className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
-                )}
+            {/* Stats */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+              <div className="text-center glass-card p-6 rounded-2xl animate-fade-in-up" style={{ animationDelay: '0.6s' }}>
+                <div className="text-3xl font-bold text-blue-400 mb-2">$2.4M+</div>
+                <div className="text-neutral-400 text-sm">Total Wagered</div>
+              </div>
+              <div className="text-center glass-card p-6 rounded-2xl animate-fade-in-up" style={{ animationDelay: '0.7s' }}>
+                <div className="text-3xl font-bold text-green-400 mb-2">$1.8M+</div>
+                <div className="text-neutral-400 text-sm">Total Won</div>
+              </div>
+              <div className="text-center glass-card p-6 rounded-2xl animate-fade-in-up" style={{ animationDelay: '0.8s' }}>
+                <div className="text-3xl font-bold text-purple-400 mb-2">12,847</div>
+                <div className="text-neutral-400 text-sm">Active Players</div>
+              </div>
+              <div className="text-center glass-card p-6 rounded-2xl animate-fade-in-up" style={{ animationDelay: '0.9s' }}>
+                <div className="text-3xl font-bold text-yellow-400 mb-2">99.1%</div>
+                <div className="text-neutral-400 text-sm">Average RTP</div>
               </div>
             </div>
           </div>
         </div>
-      </header>
 
-      {/* Enhanced Main Content */}
-      <main className="max-w-7xl mx-auto px-6 py-8">
-        {/* Enhanced Game Selection */}
-        <div className="mb-12">
-          <div className="text-center mb-8">
+        {/* Game Selection */}
+        <div className="max-w-7xl mx-auto px-6 py-12">
+          <div className="text-center mb-12">
             <h2 className="text-4xl font-bold text-gradient-primary mb-4 animate-fade-in-up">
               Choose Your Game
             </h2>
             <p className="text-neutral-400 text-lg animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
-              Provably fair games powered by Solana blockchain
+              All games are provably fair and powered by Solana blockchain
             </p>
           </div>
 
-          <div className="flex items-center justify-center space-x-6 flex-wrap gap-4">
+          <div className="flex items-center justify-center space-x-6 flex-wrap gap-4 mb-12">
             <button
               onClick={() => setActiveGame('coinflip')}
               className={`group relative px-8 py-4 rounded-2xl font-semibold transition-all duration-300 transform hover:scale-105 ${activeGame === 'coinflip'
@@ -699,12 +693,15 @@ export default function Home() {
                 }`}
             >
               <div className="flex items-center space-x-3">
-                <span className="text-2xl group-hover:animate-bounce">🪙</span>
-                <span>Coin Flip</span>
+                <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center">
+                  <span className="text-white font-bold">🪙</span>
+                </div>
+                <div>
+                  <div className="font-bold">Coin Flip</div>
+                  <div className="text-xs opacity-75">1.96x Multiplier</div>
+                </div>
               </div>
-              {activeGame === 'coinflip' && (
-                <div className="absolute -inset-1 bg-gradient-to-r from-blue-500 to-blue-600 rounded-2xl blur opacity-30 group-hover:opacity-50 transition-opacity"></div>
-              )}
+              <div className="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl"></div>
             </button>
 
             <button
@@ -715,12 +712,15 @@ export default function Home() {
                 }`}
             >
               <div className="flex items-center space-x-3">
-                <span className="text-2xl group-hover:animate-bounce">🎲</span>
-                <span>Dice Roll</span>
+                <div className="w-8 h-8 bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl flex items-center justify-center">
+                  <span className="text-white font-bold">🎲</span>
+                </div>
+                <div>
+                  <div className="font-bold">Dice Roll</div>
+                  <div className="text-xs opacity-75">Up to 99x</div>
+                </div>
               </div>
-              {activeGame === 'dice' && (
-                <div className="absolute -inset-1 bg-gradient-to-r from-purple-500 to-purple-600 rounded-2xl blur opacity-30 group-hover:opacity-50 transition-opacity"></div>
-              )}
+              <div className="absolute inset-0 bg-gradient-to-r from-purple-500/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl"></div>
             </button>
 
             <button
@@ -731,110 +731,60 @@ export default function Home() {
                 }`}
             >
               <div className="flex items-center space-x-3">
-                <span className="text-2xl group-hover:animate-spin">🎰</span>
-                <span>Roulette</span>
+                <div className="w-8 h-8 bg-gradient-to-br from-red-500 to-red-600 rounded-xl flex items-center justify-center">
+                  <span className="text-white font-bold">🎯</span>
+                </div>
+                <div>
+                  <div className="font-bold">Roulette</div>
+                  <div className="text-xs opacity-75">36x Multiplier</div>
+                </div>
               </div>
-              {activeGame === 'roulette' && (
-                <div className="absolute -inset-1 bg-gradient-to-r from-red-500 to-red-600 rounded-2xl blur opacity-30 group-hover:opacity-50 transition-opacity"></div>
-              )}
+              <div className="absolute inset-0 bg-gradient-to-r from-red-500/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl"></div>
             </button>
           </div>
-        </div>
 
-        {/* Enhanced Game Content */}
-        <div className="max-w-6xl mx-auto">
-          <div className="relative">
-            {/* Game transition wrapper */}
-            <div className="transition-all duration-500 ease-in-out">
-              {activeGame === 'coinflip' && (
-                <div className="animate-fade-in-up">
-                  <CoinFlipGame />
-                </div>
-              )}
-              {activeGame === 'dice' && (
-                <div className="animate-fade-in-up">
-                  <DiceGame />
-                </div>
-              )}
-              {activeGame === 'roulette' && (
-                <div className="animate-fade-in-up">
-                  <RouletteGame />
-                </div>
-              )}
-            </div>
-
-            {/* Floating particles background */}
-            <div className="absolute inset-0 pointer-events-none overflow-hidden">
-              <div className="absolute top-1/4 left-1/4 w-2 h-2 bg-blue-400/20 rounded-full animate-pulse"></div>
-              <div className="absolute top-3/4 right-1/4 w-1 h-1 bg-purple-400/20 rounded-full animate-pulse" style={{ animationDelay: '1s' }}></div>
-              <div className="absolute top-1/2 left-3/4 w-1.5 h-1.5 bg-green-400/20 rounded-full animate-pulse" style={{ animationDelay: '2s' }}></div>
-            </div>
+          {/* Game Display */}
+          <div className="animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
+            {activeGame === 'coinflip' && <CoinFlipGame />}
+            {activeGame === 'dice' && <DiceGame />}
+            {activeGame === 'roulette' && <RouletteGame />}
           </div>
         </div>
 
-        {/* Enhanced Connection Status */}
-        {!connected && (
-          <div className="fixed bottom-6 right-6 p-4 glass-surface rounded-xl border border-yellow-500/20 status-warning animate-slide-in-right shadow-2xl">
-            <div className="flex items-center space-x-3">
-              <div className="w-3 h-3 bg-yellow-400 rounded-full animate-pulse"></div>
-              <div className="text-sm font-medium">Connect your wallet to start playing</div>
-            </div>
+        {/* Features Section */}
+        <div className="max-w-7xl mx-auto px-6 py-16">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-bold text-gradient-primary mb-4">Why Choose Our Casino?</h2>
+            <p className="text-neutral-400 text-lg">Built on Solana for the ultimate gaming experience</p>
           </div>
-        )}
 
-        {/* Success notification for connected wallet */}
-        {connected && (
-          <div className="fixed bottom-6 right-6 p-4 glass-surface rounded-xl border border-green-500/20 status-success animate-slide-in-right shadow-2xl">
-            <div className="flex items-center space-x-3">
-              <div className="w-3 h-3 bg-green-400 rounded-full"></div>
-              <div className="text-sm font-medium">Wallet connected successfully!</div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="glass-card p-8 rounded-2xl text-center hover-lift">
+              <div className="w-16 h-16 bg-gradient-to-br from-green-500 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                <span className="text-2xl">⚡</span>
+              </div>
+              <h3 className="text-xl font-bold text-white mb-4">Instant Payouts</h3>
+              <p className="text-neutral-400">Win and withdraw instantly with Solana's lightning-fast transactions</p>
             </div>
-          </div>
-        )}
-      </main>
 
-      {/* Footer */}
-      <footer className="border-t border-neutral-800 mt-16">
-        <div className="max-w-7xl mx-auto px-6 py-8">
-          <div className="grid md:grid-cols-4 gap-8">
-            <div>
-              <h3 className="font-semibold text-white mb-4">Casino</h3>
-              <ul className="space-y-2 text-sm text-neutral-400">
-                <li><a href="#" className="hover:text-white transition-colors">Games</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Live Casino</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Tournaments</a></li>
-              </ul>
+            <div className="glass-card p-8 rounded-2xl text-center hover-lift">
+              <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                <span className="text-2xl">🔒</span>
+              </div>
+              <h3 className="text-xl font-bold text-white mb-4">Provably Fair</h3>
+              <p className="text-neutral-400">Every game result is verifiable on the blockchain for complete transparency</p>
             </div>
-            <div>
-              <h3 className="font-semibold text-white mb-4">Sports</h3>
-              <ul className="space-y-2 text-sm text-neutral-400">
-                <li><a href="#" className="hover:text-white transition-colors">Sportsbook</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Live Betting</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Esports</a></li>
-              </ul>
+
+            <div className="glass-card p-8 rounded-2xl text-center hover-lift">
+              <div className="w-16 h-16 bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                <span className="text-2xl">💎</span>
+              </div>
+              <h3 className="text-xl font-bold text-white mb-4">Zero Fees</h3>
+              <p className="text-neutral-400">No hidden fees or charges - what you win is what you get</p>
             </div>
-            <div>
-              <h3 className="font-semibold text-white mb-4">Support</h3>
-              <ul className="space-y-2 text-sm text-neutral-400">
-                <li><a href="#" className="hover:text-white transition-colors">Help Center</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Contact Us</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Responsible Gaming</a></li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="font-semibold text-white mb-4">Legal</h3>
-              <ul className="space-y-2 text-sm text-neutral-400">
-                <li><a href="#" className="hover:text-white transition-colors">Terms of Service</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Privacy Policy</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Fairness</a></li>
-              </ul>
-            </div>
-          </div>
-          <div className="border-t border-neutral-800 mt-8 pt-8 text-center text-sm text-neutral-500">
-            <p>&copy; 2024 Crypto Casino. All rights reserved.</p>
           </div>
         </div>
-      </footer>
-    </div>
+      </div>
+    </ProfessionalLayout>
   );
 }

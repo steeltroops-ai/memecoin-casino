@@ -19,6 +19,8 @@ const customJestConfig = {
     '^@solana/wallet-adapter-react/(.*)$': '<rootDir>/__mocks__/@solana/wallet-adapter-react.js',
     '^@solana/wallet-adapter-react-ui$': '<rootDir>/__mocks__/@solana/wallet-adapter-react-ui.js',
     '^@solana/wallet-adapter-react-ui/(.*)$': '<rootDir>/__mocks__/@solana/wallet-adapter-react-ui.js',
+    '^@solana/spl-token$': '<rootDir>/__mocks__/@solana/spl-token.js',
+    '^@coral-xyz/anchor$': '<rootDir>/__mocks__/@coral-xyz/anchor.js',
     '^@solana-mobile/wallet-adapter-mobile$': '<rootDir>/__mocks__/@solana-mobile/wallet-adapter-mobile.js',
     '^@solana/wallet-adapter-react-ui/styles.css$': 'identity-obj-proxy',
   },

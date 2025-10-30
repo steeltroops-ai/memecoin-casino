@@ -2,7 +2,7 @@
 
 import React from 'react';
 import dynamic from 'next/dynamic';
-import { Header } from '../../components/Header';
+import ProfessionalLayout from '../../components/ui/ProfessionalLayout';
 import { LoadingSpinner } from '../../components/LoadingSpinner';
 
 // Dynamically import UserStats to avoid SSR issues
@@ -18,12 +18,16 @@ const UserStats = dynamic(() => import('../../components/UserStats').then(mod =>
 
 export default function StatsPage() {
     return (
-        <div className="min-h-screen">
-            <Header />
-
-            <main className="container mx-auto px-4 py-8">
+        <ProfessionalLayout>
+            <div className="max-w-7xl mx-auto px-6 py-8">
+                <div className="mb-8">
+                    <h1 className="text-4xl font-bold text-gradient-primary mb-4">Statistics</h1>
+                    <p className="text-neutral-400 text-lg">
+                        Track your gaming performance and analyze your betting patterns
+                    </p>
+                </div>
                 <UserStats />
-            </main>
-        </div>
+            </div>
+        </ProfessionalLayout>
     );
 }

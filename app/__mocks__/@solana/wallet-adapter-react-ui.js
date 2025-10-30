@@ -1,23 +1,11 @@
 // Mock for @solana/wallet-adapter-react-ui
-const React = require('react');
 
-const WalletMultiButton = ({ children, ...props }) => (
-    React.createElement('button', props, children || 'Connect Wallet')
-);
+import React from 'react';
 
-const WalletDisconnectButton = ({ children, ...props }) => (
-    React.createElement('button', props, children || 'Disconnect')
-);
+export const WalletMultiButton = ({ children, ...props }) =>
+    React.createElement('button', { ...props, 'data-testid': 'wallet-button' }, children || 'Connect Wallet');
 
-const WalletModalProvider = ({ children }) => children;
+export const WalletDisconnectButton = ({ children, ...props }) =>
+    React.createElement('button', { ...props, 'data-testid': 'disconnect-button' }, children || 'Disconnect');
 
-const WalletIcon = ({ wallet, ...props }) => (
-    React.createElement('div', props, wallet?.adapter?.name || 'Wallet')
-);
-
-module.exports = {
-    WalletMultiButton,
-    WalletDisconnectButton,
-    WalletModalProvider,
-    WalletIcon,
-};
+export const WalletModalProvider = ({ children }) => children;

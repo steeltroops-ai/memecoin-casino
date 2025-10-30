@@ -8,7 +8,6 @@ import { GlobalErrorHandler } from '../components/GlobalErrorHandler'
 import { SecurityProvider } from '../components/SecurityProvider'
 import { SecurityAlerts } from '../components/SecurityAlerts'
 import { ThemeProvider } from '../components/ThemeProvider'
-import { GlobalStyles } from '../styles/GlobalStyles'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -40,6 +39,8 @@ export default function RootLayout({
             <GlobalErrorHandler />
             <AppWalletProvider>
               <SecurityProvider>
+                <SecurityAlerts />
+                <NetworkStatus />
                 <div className="min-h-screen">
                   {children}
                 </div>

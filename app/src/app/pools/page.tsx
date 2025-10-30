@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { PublicKey } from '@solana/web3.js';
-import { Header } from '../../components/Header';
+import ProfessionalLayout from '../../components/ui/ProfessionalLayout';
 import { PoolDashboard } from '../../components/pools/PoolDashboard';
 
 export default function PoolsPage() {
@@ -13,15 +13,19 @@ export default function PoolsPage() {
     };
 
     return (
-        <div className="min-h-screen">
-            <Header />
-
-            <main className="container mx-auto px-4 py-8">
+        <ProfessionalLayout>
+            <div className="max-w-7xl mx-auto px-6 py-8">
+                <div className="mb-8">
+                    <h1 className="text-4xl font-bold text-gradient-primary mb-4">Liquidity Pools</h1>
+                    <p className="text-neutral-400 text-lg">
+                        Manage liquidity pools and earn rewards from house edge
+                    </p>
+                </div>
                 <PoolDashboard
                     selectedTokenMint={selectedTokenMint}
                     onTokenChange={handleTokenChange}
                 />
-            </main>
-        </div>
+            </div>
+        </ProfessionalLayout>
     );
 }

@@ -1,5 +1,7 @@
-class MockPublicKey {
-  constructor(value = '11111111111111111111111111111112') {
+// Mock for @solana/web3.js
+
+export class PublicKey {
+  constructor(value) {
     this.value = value;
   }
 
@@ -10,60 +12,36 @@ class MockPublicKey {
   toBase58() {
     return this.value;
   }
+}
 
-  equals(other) {
-    return this.value === other?.value;
+export class Connection {
+  constructor(endpoint) {
+    this.endpoint = endpoint;
   }
 
-  static isOnCurve() {
-    return true;
+  getBalance() {
+    return Promise.resolve(1000000000); // 1 SOL in lamports
+  }
+
+  getAccountInfo() {
+    return Promise.resolve(null);
   }
 }
 
-class MockConnection {
-  constructor() {
-    this.getAccountInfo = jest.fn().mockResolvedValue(null);
-    this.getBalance = jest.fn().mockResolvedValue(0);
-    this.getLatestBlockhash = jest.fn().mockResolvedValue({
-      blockhash: 'mock-blockhash',
-      lastValidBlockHeight: 123456
-    });
-    this.sendTransaction = jest.fn().mockResolvedValue('mock-signature');
-    this.confirmTransaction = jest.fn().mockResolvedValue({ value: { err: null } });
-  }
-}
+export const LAMPORTS_PER_SOL = 1000000000;
 
-class MockKeypair {
-  constructor() {
-    this.publicKey = new MockPublicKey();
-    this.secretKey = new Uint8Array(64);
-  }
+export const SystemProgram = {
+  transfer: jest.fn(),
+  createAccount: jest.fn(),
+};
 
-  static generate() {
-    return new MockKeypair();
-  }
-}
-
-class MockTransaction {
+export const Transaction = class {
   constructor() {
     this.instructions = [];
-    this.signatures = [];
   }
 
-  add() {
+  add(instruction) {
+    this.instructions.push(instruction);
     return this;
   }
-}
-
-module.exports = {
-  PublicKey: MockPublicKey,
-  Connection: MockConnection,
-  Keypair: MockKeypair,
-  Transaction: MockTransaction,
-  SystemProgram: {
-    createAccount: jest.fn(() => ({})),
-    transfer: jest.fn(() => ({})),
-  },
-  LAMPORTS_PER_SOL: 1000000000,
-  clusterApiUrl: jest.fn(() => 'https://api.devnet.solana.com'),
 };
