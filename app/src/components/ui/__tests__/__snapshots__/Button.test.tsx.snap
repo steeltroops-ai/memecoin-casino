@@ -1,0 +1,43 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Button Component Visual Regression matches snapshot for loading state 1`] = `
+<button
+  class="sc-68d5da80-0 gMrbLQ"
+  disabled=""
+>
+  <div
+    class="sc-68d5da80-1 ldaWXT"
+  />
+  Loading
+</button>
+`;
+
+exports[`Button Component Visual Regression matches snapshot for primary variant 1`] = `
+<button
+  class="sc-68d5da80-0 cLvGVy"
+>
+  Primary
+</button>
+`;
+
+exports[`Button Component Visual Regression matches snapshot with icons 1`] = `
+<button
+  class="sc-68d5da80-0 cLvGVy"
+>
+  <span
+    class="sc-68d5da80-2 bTpuIM"
+  >
+    <span>
+      ←
+    </span>
+  </span>
+  With Icons
+  <span
+    class="sc-68d5da80-2 dWeyNj"
+  >
+    <span>
+      →
+    </span>
+  </span>
+</button>
+`;

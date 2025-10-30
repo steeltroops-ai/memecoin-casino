@@ -1,0 +1,91 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Input Component Visual Regression matches snapshot for default variant 1`] = `
+<div
+  class="sc-555b50c1-0 lhpNck"
+>
+  <div
+    class="sc-555b50c1-2 fHnyWM"
+  >
+    <input
+      class="sc-555b50c1-3 cGEWRw"
+      id="input-p0vykfop3"
+    />
+  </div>
+</div>
+`;
+
+exports[`Input Component Visual Regression matches snapshot with error state 1`] = `
+<div
+  class="sc-555b50c1-0 lhpNck"
+>
+  <div
+    class="sc-555b50c1-2 fHnyWM"
+  >
+    <input
+      class="sc-555b50c1-3 bXA-drw"
+      id="input-kxg1xo4fv"
+    />
+  </div>
+  <div
+    class="sc-555b50c1-5 kvtSja"
+  >
+    This field is required
+  </div>
+</div>
+`;
+
+exports[`Input Component Visual Regression matches snapshot with icons 1`] = `
+<div
+  class="sc-555b50c1-0 lhpNck"
+>
+  <div
+    class="sc-555b50c1-2 cdLbLj"
+  >
+    <div
+      class="sc-555b50c1-4 jsdnNV"
+    >
+      <span>
+        🔍
+      </span>
+    </div>
+    <input
+      class="sc-555b50c1-3 cGEWRw"
+      id="input-0gr2f9z68"
+    />
+    <div
+      class="sc-555b50c1-4 eXpRia"
+    >
+      <span>
+        ✓
+      </span>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Input Component Visual Regression matches snapshot with label and helper text 1`] = `
+<div
+  class="sc-555b50c1-0 lhpNck"
+>
+  <label
+    class="sc-555b50c1-1 Aoggh"
+    for="input-5kmsbvfe8"
+  >
+    Username
+  </label>
+  <div
+    class="sc-555b50c1-2 fHnyWM"
+  >
+    <input
+      class="sc-555b50c1-3 cGEWRw"
+      id="input-5kmsbvfe8"
+    />
+  </div>
+  <div
+    class="sc-555b50c1-5 DnOAQ"
+  >
+    Enter your username
+  </div>
+</div>
+`;

@@ -1,0 +1,37 @@
+{
+  "mcpServers": {
+    "git": {
+      "command": "C:\\Users\\mayan\\.local\\bin\\mcp-server-git.exe",
+      "args": [],
+      "env": {},
+      "disabled": false,
+      "autoApprove": [
+        "git_status",
+        "git_log",
+        "git_diff"
+      ]
+    },
+    "fetch": {
+      "command": "C:\\Users\\mayan\\.local\\bin\\mcp-server-fetch.exe",
+      "args": [],
+      "env": {},
+      "disabled": false,
+      "autoApprove": [
+        "fetch"
+      ]
+    },
+    "sqlite": {
+      "command": "C:\\Users\\mayan\\.local\\bin\\mcp-server-sqlite.exe",
+      "args": [
+        "--db-path",
+        "./casino.db"
+      ],
+      "env": {},
+      "disabled": false,
+      "autoApprove": [
+        "read_query",
+        "list_tables"
+      ]
+    }
+  }
+}

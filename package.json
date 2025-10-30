@@ -1,0 +1,45 @@
+{
+  "name": "memecoin-casino",
+  "version": "0.1.0",
+  "description": "Provably fair decentralized casino on Solana",
+  "main": "index.js",
+  "scripts": {
+    "build": "anchor build",
+    "test": "anchor test",
+    "deploy": "anchor deploy",
+    "dev": "cd app && npm run dev",
+    "install-deps": "cd app && npm install",
+    "setup-backend": "powershell -ExecutionPolicy Bypass -File setup-backend.ps1",
+    "start-validator": "solana-test-validator --reset",
+    "start-backend": "node server.js",
+    "dev-full": "concurrently \"npm run start-backend\" \"npm run dev\"",
+    "dev-with-validator": "concurrently \"npm run start-validator\" \"npm run start-backend\" \"npm run dev\""
+  },
+  "keywords": [
+    "solana",
+    "anchor",
+    "casino",
+    "defi",
+    "blockchain"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@coral-xyz/anchor": "^0.30.1",
+    "@solana/spl-token": "^0.4.14",
+    "@solana/web3.js": "^1.98.4",
+    "express": "^4.18.2",
+    "sqlite3": "^5.1.6",
+    "cors": "^2.8.5",
+    "concurrently": "^8.2.2"
+  },
+  "devDependencies": {
+    "@types/bn.js": "^5.1.0",
+    "@types/chai": "^4.3.0",
+    "@types/mocha": "^9.0.0",
+    "chai": "^4.3.4",
+    "mocha": "^9.0.3",
+    "ts-mocha": "^10.0.0",
+    "typescript": "^4.3.5"
+  }
+}

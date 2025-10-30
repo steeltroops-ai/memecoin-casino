@@ -1,0 +1,50 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Card Component Visual Regression matches snapshot for default variant 1`] = `
+<div
+  class="sc-8f6cbe52-0 fARTbe"
+>
+  Default Card
+</div>
+`;
+
+exports[`Card Component Visual Regression matches snapshot for glass variant 1`] = `
+<div
+  class="sc-8f6cbe52-0 cRGfjy"
+>
+  Glass Card
+</div>
+`;
+
+exports[`Card Component Visual Regression matches snapshot with complete structure 1`] = `
+<div
+  class="sc-8f6cbe52-0 gIUAUa"
+>
+  <div
+    class="sc-8f6cbe52-1 fhyxrD"
+    variant="elevated"
+  >
+    <h3
+      class="sc-8f6cbe52-2 dVsvXs"
+      variant="elevated"
+    >
+      Snapshot Card
+    </h3>
+  </div>
+  <div
+    class="sc-8f6cbe52-3 euJHjb"
+  >
+    <p>
+      Content for snapshot testing
+    </p>
+  </div>
+  <div
+    class="sc-8f6cbe52-4 eFaiWe"
+    variant="elevated"
+  >
+    <span>
+      Footer
+    </span>
+  </div>
+</div>
+`;
